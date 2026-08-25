@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-font1: font1, sans-serif;
+  --font-font2: font2, sans-serif;
+}
+
+@font-face {
+    font-family: font1;
+    src: url('/fonts/Lausanne-300.woff2');
+}
+@font-face {
+    font-family: font2;
+    src: url('/fonts/Lausanne-500.woff2');
+}
+
+.perspective-1000 {
+    perspective: 1000px;
+}
+
+.moveX {
+    animation-name: moveAnimation;
+    animation-duration: 12s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+
+.moveLink {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(10px);
+    display: none;
+}
+
+/* Strictly hide fullscreennav when not open */
+.fullscreennav:not(.nav-open) {
+    display: none !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+.fullscreennav.nav-open {
+    display: block !important;
+    pointer-events: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Strictly enable marquee ticker ONLY when menu is fully open */
+.fullscreennav.nav-open .moveLink {
+    display: flex;
+}
+
+.fullscreennav.nav-open .link:hover .moveLink {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.fullscreennav.nav-closed .moveLink,
+.fullscreennav.nav-closing .moveLink {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    display: none !important;
+}
+
+@keyframes moveAnimation {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #090909;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2a2a2a;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #D3FD50;
+}
+
+/* Firefox scrollbar support */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2a2a #090909;
+}
+
+
+
